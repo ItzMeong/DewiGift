@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DewiGift - Hadiah Istimewa untuk Orang Tersayang</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FDF6E3',
+                        'cream-dark': '#F5E6D3',
+                        'pink-soft': '#F8BBD9',
+                        'pink-medium': '#E91E63',
+                        'pink-dark': '#C2185B'
+                    },
+                    fontFamily: {
+                        'sans': ['Poppins', 'ui-sans-serif', 'system-ui'],
+                        'script': ['Dancing Script', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        .floating-gift {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .falling-gift {
+            animation: fall 8s linear infinite;
+            position: fixed;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .section-hidden {
+            display: none;
+        }
+        
+        .section-active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hamper-card {
+            transition: all 0.3s ease;
+        }
+        
+        .hamper-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(233, 30, 99, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-cream font-sans">
+    <!-- Falling Gift Animation -->
+    <div id="falling-gifts"></div>
+    
+    <!-- Navigation -->
+    <nav class="bg-white/90 backdrop-blur-sm fixed w-full top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-pink-medium font-script">🎁 DewiGift</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <button onclick="showSection('home')" class="nav-btn text-pink-dark hover:text-pink-medium px-3 py-2 rounded-md text-sm font-medium transition-colors">Beranda</button>
+                        <button onclick="showSection('menu')" class="nav-btn text-pink-dark hover:text-pink-medium px-3 py-2 rounded-md text-sm font-medium transition-colors">Menu</button>
+                        <button onclick="showSection('order')" class="nav-btn text-pink-dark hover:text-pink-medium px-3 py-2 rounded-md text-sm font-medium transition-colors">Pemesanan</button>
+                        <button onclick="showSection('contact')" class="nav-btn text-pink-dark hover:text-pink-medium px-3 py-2 rounded-md text-sm font-medium transition-colors">Kontak</button>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-pink-dark hover:text-pink-medium">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden bg-white/95 backdrop-blur-sm">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <button onclick="showSection('home'); toggleMobileMenu()" class="block text-pink-dark hover:text-pink-medium px-3 py-2 rounded-md text-base font-medium w-full text-left">Beranda</button>
+                <button onclick="showSection('menu'); toggleMobileMenu()" class="block text-pink-dark hover:text-pink-medium px-3 py-2 rounded-md text-base font-medium w-full text-left">Menu</button>
+                <button onclick="showSection('order'); toggleMobileMenu()" class="block text-pink-dark hover:text-pink-medium px-3 py-2 rounded-md text-base font-medium w-full text-left">Pemesanan</button>
+                <button onclick="showSection('contact'); toggleMobileMenu()" class="block text-pink-dark hover:text-pink-medium px-3 py-2 rounded-md text-base font-medium w-full text-left">Kontak</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home-section" class="section-active min-h-full pt-16">
+        <!-- Hero Section -->
+        <div class="relative bg-gradient-to-br from-cream to-pink-soft min-h-screen flex items-center overflow-hidden">
+            <!-- Floating Gifts -->
+            <div class="absolute inset-0 pointer-events-none">
+                <div class="floating-gift absolute top-20 left-10">
+                    <svg width="60" height="60" viewBox="0 0 100 100" class="text-pink-medium">
+                        <rect x="20" y="40" width="60" height="40" fill="currentColor" rx="5"/>
+                        <rect x="15" y="35" width="70" height="15" fill="#E91E63" rx="7"/>
+                        <path d="M50 35 Q40 25 30 35 Q40 45 50 35 Q60 25 70 35 Q60 45 50 35" fill="#C2185B"/>
+                    </svg>
+                </div>
+                <div class="floating-gift absolute top-40 right-20" style="animation-delay: -1s;">
+                    <svg width="50" height="50" viewBox="0 0 100 100" class="text-pink-soft">
+                        <rect x="25" y="45" width="50" height="35" fill="currentColor" rx="4"/>
+                        <rect x="20" y="40" width="60" height="12" fill="#F8BBD9" rx="6"/>
+                        <path d="M50 40 Q42 32 35 40 Q42 48 50 40 Q58 32 65 40 Q58 48 50 40" fill="#E91E63"/>
+                    </svg>
+                </div>
+                <div class="floating-gift absolute bottom-40 left-1/4" style="animation-delay: -2s;">
+                    <svg width="40" height="40" viewBox="0 0 100 100" class="text-pink-dark">
+                        <rect x="30" y="50" width="40" height="30" fill="currentColor" rx="3"/>
+                        <rect x="25" y="45" width="50" height="10" fill="#C2185B" rx="5"/>
+                        <path d="M50 45 Q45 38 40 45 Q45 52 50 45 Q55 38 60 45 Q55 52 50 45" fill="#AD1457"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center">
+                    <h1 class="text-4xl md:text-6xl font-bold text-pink-dark mb-6">
+                        Hadiah Istimewa untuk<br>
+                        <span class="text-pink-medium font-script">Orang Tersayang</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-gray-700 mb-8 max-w-3xl mx-auto">
+                        Ciptakan momen bahagia dengan hampers cantik dan berkualitas. 
+                        Setiap hampers dibuat dengan cinta dan perhatian khusus untuk orang terkasih Anda.
+                    </p>
+                    <div class="space-x-4">
+                        <button onclick="showSection('menu')" class="bg-pink-medium hover:bg-pink-dark text-white font-bold py-4 px-8 rounded-full text-lg transition-all transform hover:scale-105">
+                            Lihat Menu Hampers
+                        </button>
+                        <button onclick="showSection('order')" class="bg-transparent border-2 border-pink-medium text-pink-medium hover:bg-pink-medium hover:text-white font-bold py-4 px-8 rounded-full text-lg transition-all">
+                            Pesan Sekarang
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-pink-dark mb-4">Mengapa Memilih Sweet Hampers?</h2>
+                    <p class="text-xl text-gray-600 max-w-2xl mx-auto">Kami berkomitmen memberikan yang terbaik untuk setiap momen spesial Anda</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center p-8 rounded-2xl bg-cream hover:bg-cream-dark transition-colors">
+                        <div class="text-6xl mb-4">🎨</div>
+                        <h3 class="text-2xl font-bold text-pink-dark mb-4">Desain Eksklusif</h3>
+                        <p class="text-gray-600">Setiap hampers dirancang khusus dengan tema dan warna yang menarik</p>
+                    </div>
+                    <div class="text-center p-8 rounded-2xl bg-cream hover:bg-cream-dark transition-colors">
+                        <div class="text-6xl mb-4">✨</div>
+                        <h3 class="text-2xl font-bold text-pink-dark mb-4">Kualitas Premium</h3>
+                        <p class="text-gray-600">Menggunakan bahan berkualitas tinggi dan produk pilihan terbaik</p>
+                    </div>
+                    <div class="text-center p-8 rounded-2xl bg-cream hover:bg-cream-dark transition-colors">
+                        <div class="text-6xl mb-4">🚚</div>
+                        <h3 class="text-2xl font-bold text-pink-dark mb-4">Pengiriman Aman</h3>
+                        <p class="text-gray-600">Dikemas dengan rapi dan dikirim dengan penuh kehati-hatian</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu-section" class="section-hidden min-h-full pt-16">
+        <div class="py-20 bg-gradient-to-br from-cream to-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-pink-dark mb-4"><span class="font-script">Menu Hampers</span> Kami</h2>
+                    <p class="text-xl text-gray-600 max-w-2xl mx-auto">Pilihan hampers cantik untuk berbagai momen spesial</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Hamper Card 1 -->
+                    <div class="hamper-card bg-white rounded-3xl shadow-lg overflow-hidden border-4 border-pink-soft">
+                        <div class="h-64 bg-gradient-to-br from-pink-soft to-pink-medium flex items-center justify-center">
+                            <img src="romantic.jpg" alt="Hampers Romantis" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-pink-dark mb-2">Hampers Romantis</h3>
+                            <p class="text-gray-600 mb-4">Paket spesial untuk pasangan dengan cokelat premium, bunga, dan kartu ucapan</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-pink-medium">Rp 250.000</span>
+                                <button onclick="selectHamper('Hampers Romantis', 250000)" class="bg-pink-medium hover:bg-pink-dark text-white px-6 py-2 rounded-full transition-colors">Pilih</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hamper Card 2 -->
+                    <div class="hamper-card bg-white rounded-3xl shadow-lg overflow-hidden border-4 border-pink-soft">
+                        <div class="h-64 bg-gradient-to-br from-cream to-pink-soft flex items-center justify-center">
+                            <img src="birthday.jpg" alt="Hampers Ulang Tahun" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-pink-dark mb-2">Hampers Ulang Tahun</h3>
+                            <p class="text-gray-600 mb-4">Paket ulang tahun dengan kue, balon, dan hadiah surprise</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-pink-medium">Rp 300.000</span>
+                                <button onclick="selectHamper('Hampers Ulang Tahun', 300000)" class="bg-pink-medium hover:bg-pink-dark text-white px-6 py-2 rounded-full transition-colors">Pilih</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hamper Card 3 -->
+                    <div class="hamper-card bg-white rounded-3xl shadow-lg overflow-hidden border-4 border-pink-soft">
+                        <div class="h-64 bg-gradient-to-br from-pink-medium to-pink-dark flex items-center justify-center">
+                            <img src="baby.jpg" alt="Hampers Baby" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-pink-dark mb-2">Hampers Baby</h3>
+                            <p class="text-gray-600 mb-4">Paket kelahiran bayi dengan perlengkapan dan boneka lucu</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-pink-medium">Rp 350.000</span>
+                                <button onclick="selectHamper('Hampers Baby', 350000)" class="bg-pink-medium hover:bg-pink-dark text-white px-6 py-2 rounded-full transition-colors">Pilih</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hamper Card 4 -->
+                    <div class="hamper-card bg-white rounded-3xl shadow-lg overflow-hidden border-4 border-pink-soft">
+                        <div class="h-64 bg-gradient-to-br from-cream-dark to-pink-soft flex items-center justify-center">
+                            <img src="graduation.jpg" alt="Hampers Wisuda" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-pink-dark mb-2">Hampers Wisuda</h3>
+                            <p class="text-gray-600 mb-4">Paket kelulusan dengan bunga, cokelat, dan kartu selamat</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-pink-medium">Rp 275.000</span>
+                                <button onclick="selectHamper('Hampers Wisuda', 275000)" class="bg-pink-medium hover:bg-pink-dark text-white px-6 py-2 rounded-full transition-colors">Pilih</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hamper Card 5 -->
+                    <div class="hamper-card bg-white rounded-3xl shadow-lg overflow-hidden border-4 border-pink-soft">
+                        <div class="h-64 bg-gradient-to-br from-pink-soft to-cream flex items-center justify-center">
+                            <img src="corporate.jpg" alt="Hampers Corporate" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-pink-dark mb-2">Hampers Corporate</h3>
+                            <p class="text-gray-600 mb-4">Paket perusahaan dengan snack premium dan merchandise</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-pink-medium">Rp 400.000</span>
+                                <button onclick="selectHamper('Hampers Corporate', 400000)" class="bg-pink-medium hover:bg-pink-dark text-white px-6 py-2 rounded-full transition-colors">Pilih</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hamper Card 6 -->
+                    <div class="hamper-card bg-white rounded-3xl shadow-lg overflow-hidden border-4 border-pink-soft">
+                        <div class="h-64 bg-gradient-to-br from-pink-dark to-pink-medium flex items-center justify-center">
+                            <img src="custom.jpg" alt="Hampers Custom" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-pink-dark mb-2">Hampers Custom</h3>
+                            <p class="text-gray-600 mb-4">Paket khusus sesuai keinginan dengan tema dan isi pilihan Anda</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-pink-medium">Mulai 200k</span>
+                                <button onclick="selectHamper('Hampers Custom', 200000)" class="bg-pink-medium hover:bg-pink-dark text-white px-6 py-2 rounded-full transition-colors">Pilih</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="order-section" class="section-hidden min-h-full pt-16">
+        <div class="py-20 bg-gradient-to-br from-white to-cream">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-pink-dark mb-4"><span class="font-script">Form</span> Pemesanan</h2>
+                    <p class="text-xl text-gray-600">Isi form di bawah untuk memesan hampers impian Anda</p>
+                </div>
+
+                <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+                    <form id="orderForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-pink-dark font-semibold mb-2">Nama Lengkap *</label>
+                                <input type="text" name="nama" required class="w-full px-4 py-3 border-2 border-pink-soft rounded-xl focus:border-pink-medium focus:outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-pink-dark font-semibold mb-2">Nomor WhatsApp *</label>
+                                <input type="tel" name="whatsapp" required class="w-full px-4 py-3 border-2 border-pink-soft rounded-xl focus:border-pink-medium focus:outline-none transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-pink-dark font-semibold mb-2">Email</label>
+                            <input type="email" name="email" class="w-full px-4 py-3 border-2 border-pink-soft rounded-xl focus:border-pink-medium focus:outline-none transition-colors">
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-pink-dark font-semibold mb-2">Jenis Hampers *</label>
+                                <select name="jenis_hampers" id="hamperSelect" required class="w-full px-4 py-3 border-2 border-pink-soft rounded-xl focus:border-pink-medium focus:outline-none transition-colors">
+                                    <option value="">Pilih Jenis Hampers</option>
+                                    <option value="Hampers Romantis">Hampers Romantis - Rp 250.000</option>
+                                    <option value="Hampers Ulang Tahun">Hampers Ulang Tahun - Rp 300.000</option>
+                                    <option value="Hampers Baby">Hampers Baby - Rp 350.000</option>
+                                    <option value="Hampers Wisuda">Hampers Wisuda - Rp 275.000</option>
+                                    <option value="Hampers Corporate">Hampers Corporate - Rp 400.000</option>
+                                    <option value="Hampers Custom">Hampers Custom - Mulai Rp 200.000</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-pink-dark font-semibold mb-2">Jumlah *</label>
+                                <input type="number" name="jumlah" min="1" value="1" required class="w-full px-4 py-3 border-2 border-pink-soft rounded-xl focus:border-pink-medium focus:outline-none transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-pink-dark font-semibold mb-2">Tanggal Dibutuhkan *</label>
+                            <input type="date" name="tanggal" required class="w-full px-4 py-3 border-2 border-pink-soft rounded-xl focus:border-pink-medium focus:outline-none transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block text-pink-dark font-semibold mb-2">Alamat Pengiriman *</label>
+                            <textarea name="alamat" rows="3" required class="w-full px-4 py-3 border-2 border-pink-soft rounded-xl focus:border-pink-medium focus:outline-none transition-colors" placeholder="Masukkan alamat lengkap untuk pengiriman"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-pink-dark font-semibold mb-2">Pesan Khusus / Customisasi</label>
+                            <textarea name="pesan_khusus" rows="4" class="w-full px-4 py-3 border-2 border-pink-soft rounded-xl focus:border-pink-medium focus:outline-none transition-colors" placeholder="Tuliskan permintaan khusus, warna tema, atau pesan yang ingin disertakan"></textarea>
+                        </div>
+
+                        <div class="bg-cream p-6 rounded-xl">
+                            <h3 class="text-lg font-bold text-pink-dark mb-4">Ringkasan Pesanan</h3>
+                            <div id="orderSummary" class="space-y-2 text-gray-700">
+                                <p>Silakan pilih jenis hampers terlebih dahulu</p>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-pink-medium hover:bg-pink-dark text-white font-bold py-4 px-8 rounded-xl text-lg transition-all transform hover:scale-105">
+                            🛒 Kirim Pesanan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact-section" class="section-hidden min-h-full pt-16">
+        <div class="py-20 bg-gradient-to-br from-cream to-pink-soft">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-pink-dark mb-4"><span class="font-script">Hubungi</span> Kami</h2>
+                    <p class="text-xl text-gray-600">Kami siap membantu mewujudkan hampers impian Anda</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- Contact Info -->
+                    <div class="space-y-8">
+                        <div class="bg-white rounded-3xl p-8 shadow-lg">
+                            <h3 class="text-2xl font-bold text-pink-dark mb-6">Informasi Kontak</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center space-x-4">
+                                    <div class="bg-pink-soft p-3 rounded-full">
+                                        <svg class="w-6 h-6 text-pink-medium" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-pink-dark">Email</p>
+                                        <p class="text-gray-600">info@dewigift.com</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <div class="bg-pink-soft p-3 rounded-full">
+                                        <svg class="w-6 h-6 text-pink-medium" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-pink-dark">WhatsApp</p>
+                                        <p class="text-gray-600">+62 858-4909-3428</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <div class="bg-pink-soft p-3 rounded-full">
+                                        <svg class="w-6 h-6 text-pink-medium" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-pink-dark">Alamat</p>
+                                        <p class="text-gray-600">Jl. Landak Lama No. 3, Makassar</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <div class="bg-pink-soft p-3 rounded-full">
+                                        <svg class="w-6 h-6 text-pink-medium" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-pink-dark">Jam Operasional</p>
+                                        <p class="text-gray-600">Senin - Sabtu: 09:00 - 18:00</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-8 shadow-lg">
+                            <h3 class="text-2xl font-bold text-pink-dark mb-6">Ikuti Kami</h3>
+                            <div class="flex space-x-4">
+                                <a href="https://wa.me/6285849093428" target="_blank" rel="noopener noreferrer" class="bg-green-500 hover:bg-green-600 text-white p-4 rounded-full transition-colors">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                                    </svg>
+                                </a>
+                                <a href="https://instagram.com/dewigift" target="_blank" rel="noopener noreferrer" class="bg-pink-500 hover:bg-pink-600 text-white p-4 rounded-full transition-colors">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="bg-white rounded-3xl shadow-2xl p-8">
+                        <h3 class="text-2xl font-bold text-pink-dark mb-6">Kirim Pesan</h3>
+                        <form id="contactForm" class="space-y-6">
+                            <div>
+                                <label class="block text-pink-dark font-semibold mb-2">Nama *</label>
+                                <input type="text" name="nama" required class="w-full px-4 py-3 border-2 border-pink-soft rounded-xl focus:border-pink-medium focus:outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-pink-dark font-semibold mb-2">Email *</label>
+                                <input type="email" name="email" required class="w-full px-4 py-3 border-2 border-pink-soft rounded-xl focus:border-pink-medium focus:outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-pink-dark font-semibold mb-2">Subjek *</label>
+                                <input type="text" name="subjek" required class="w-full px-4 py-3 border-2 border-pink-soft rounded-xl focus:border-pink-medium focus:outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-pink-dark font-semibold mb-2">Pesan *</label>
+                                <textarea name="pesan" rows="5" required class="w-full px-4 py-3 border-2 border-pink-soft rounded-xl focus:border-pink-medium focus:outline-none transition-colors" placeholder="Tuliskan pesan Anda di sini..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-pink-medium hover:bg-pink-dark text-white font-bold py-4 px-8 rounded-xl text-lg transition-all transform hover:scale-105">
+                                📧 Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-pink-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-2xl font-bold mb-4 font-script">🎁 DewiGift</h3>
+                    <p class="text-pink-soft mb-4">Menciptakan momen bahagia dengan hampers cantik dan berkualitas. Setiap hampers dibuat dengan cinta dan perhatian khusus untuk orang terkasih Anda.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://wa.me/6285849093428" target="_blank" rel="noopener noreferrer" class="bg-green-500 hover:bg-green-600 p-3 rounded-full transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                            </svg>
+                        </a>
+                        <a href="https://instagram.com/dewigift" target="_blank" rel="noopener noreferrer" class="bg-pink-500 hover:bg-pink-600 p-3 rounded-full transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Menu</h4>
+                    <ul class="space-y-2 text-pink-soft">
+                        <li><button onclick="showSection('home')" class="hover:text-white transition-colors">Beranda</button></li>
+                        <li><button onclick="showSection('menu')" class="hover:text-white transition-colors">Menu Hampers</button></li>
+                        <li><button onclick="showSection('order')" class="hover:text-white transition-colors">Pemesanan</button></li>
+                        <li><button onclick="showSection('contact')" class="hover:text-white transition-colors">Kontak</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Informasi</h4>
+                    <ul class="space-y-2 text-pink-soft">
+                        <li>📧 dewigift@gmail.com</li>
+                        <li>📱 +62 858-4909-3428</li>
+                        <li>📍 Makassar</li>
+                        <li>🕒 Sen-Sab: 09:00-18:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-pink-medium mt-8 pt-8 text-center text-pink-soft">
+                <p>&copy; 2025 DewiGift. Dibuat dengan ❤️ untuk momen spesial Anda.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables
+        let selectedHamper = null;
+        let selectedPrice = 0;
+
+        // Navigation functions
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = ['home', 'menu', 'order', 'contact'];
+            sections.forEach(section => {
+                const element = document.getElementById(section + '-section');
+                element.classList.remove('section-active');
+                element.classList.add('section-hidden');
+            });
+
+            // Show selected section
+            const targetSection = document.getElementById(sectionName + '-section');
+            targetSection.classList.remove('section-hidden');
+            targetSection.classList.add('section-active');
+
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-pink-medium', 'font-bold');
+                btn.classList.add('text-pink-dark');
+            });
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Hamper selection function
+        function selectHamper(name, price) {
+            selectedHamper = name;
+            selectedPrice = price;
+            
+            // Update form
+            const hamperSelect = document.getElementById('hamperSelect');
+            hamperSelect.value = name;
+            
+            // Update summary
+            updateOrderSummary();
+            
+            // Show order section
+            showSection('order');
+        }
+
+        // Update order summary
+        function updateOrderSummary() {
+            const hamperSelect = document.getElementById('hamperSelect');
+            const jumlahInput = document.querySelector('input[name="jumlah"]');
+            const summaryDiv = document.getElementById('orderSummary');
+            
+            if (hamperSelect.value && jumlahInput.value) {
+                const hamperName = hamperSelect.value;
+                const jumlah = parseInt(jumlahInput.value);
+                let price = 0;
+                
+                // Get price based on selection
+                switch(hamperName) {
+                    case 'Hampers Romantis': price = 250000; break;
+                    case 'Hampers Ulang Tahun': price = 300000; break;
+                    case 'Hampers Baby': price = 350000; break;
+                    case 'Hampers Wisuda': price = 275000; break;
+                    case 'Hampers Corporate': price = 400000; break;
+                    case 'Hampers Custom': price = 200000; break;
+                }
+                
+                const total = price * jumlah;
+                
+                summaryDiv.innerHTML = `
+                    <div class="flex justify-between"><span>Jenis Hampers:</span><span class="font-semibold">${hamperName}</span></div>
+                    <div class="flex justify-between"><span>Harga Satuan:</span><span class="font-semibold">Rp ${price.toLocaleString('id-ID')}</span></div>
+                    <div class="flex justify-between"><span>Jumlah:</span><span class="font-semibold">${jumlah} pcs</span></div>
+                    <div class="border-t pt-2 mt-2">
+                        <div class="flex justify-between text-lg font-bold text-pink-medium">
+                            <span>Total:</span><span>Rp ${total.toLocaleString('id-ID')}</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                summaryDiv.innerHTML = '<p>Silakan pilih jenis hampers terlebih dahulu</p>';
+            }
+        }
+
+        // Form submission handlers
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Add timestamp
+            data.timestamp = new Date().toISOString();
+            data.type = 'order';
+            
+            // Send to Google Sheets (no-cors mode)
+            fetch('https://script.google.com/macros/s/AKfycbze5XY7SYmaLuyqBYgiFXp4OvaFvaRxAi0IpMz4u87Y3QRDtYWHI1u47B5pbkWfkHcp/exec', {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            }).then(() => {
+                alert('✅ Pesanan berhasil dikirim! Kami akan menghubungi Anda segera melalui WhatsApp.');
+                this.reset();
+                updateOrderSummary();
+            }).catch(() => {
+                alert('❌ Terjadi kesalahan. Silakan coba lagi atau hubungi kami langsung via WhatsApp.');
+            });
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Add timestamp
+            data.timestamp = new Date().toISOString();
+            data.type = 'contact';
+            
+            // Send to Google Sheets (no-cors mode)
+            fetch('https://script.google.com/macros/s/AKfycbze5XY7SYmaLuyqBYgiFXp4OvaFvaRxAi0IpMz4u87Y3QRDtYWHI1u47B5pbkWfkHcp/exec', {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            }).then(() => {
+                alert('✅ Pesan berhasil dikirim! Terima kasih telah menghubungi kami.');
+                this.reset();
+            }).catch(() => {
+                alert('❌ Terjadi kesalahan. Silakan coba lagi atau hubungi kami langsung via WhatsApp.');
+            });
+        });
+
+        // Event listeners for order summary updates
+        document.getElementById('hamperSelect').addEventListener('change', updateOrderSummary);
+        document.querySelector('input[name="jumlah"]').addEventListener('input', updateOrderSummary);
+
+        // Falling gifts animation
+        function createFallingGift() {
+            const gift = document.createElement('div');
+            gift.className = 'falling-gift';
+            gift.style.left = Math.random() * 100 + '%';
+            gift.style.animationDelay = Math.random() * 2 + 's';
+            gift.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            
+            const colors = ['#E91E63', '#F8BBD9', '#C2185B'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            gift.innerHTML = `
+                <svg width="30" height="30" viewBox="0 0 100 100" style="color: ${color}">
+                    <rect x="25" y="45" width="50" height="35" fill="currentColor" rx="4"/>
+                    <rect x="20" y="40" width="60" height="12" fill="${color}" rx="6"/>
+                    <path d="M50 40 Q42 32 35 40 Q42 48 50 40 Q58 32 65 40 Q58 48 50 40" fill="#C2185B"/>
+                </svg>
+            `;
+            
+            document.getElementById('falling-gifts').appendChild(gift);
+            
+            // Remove gift after animation
+            setTimeout(() => {
+                if (gift.parentNode) {
+                    gift.parentNode.removeChild(gift);
+                }
+            }, 8000);
+        }
+
+        // Create falling gifts periodically
+        setInterval(createFallingGift, 2000);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateOrderSummary();
+            
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelector('input[name="tanggal"]').setAttribute('min', today);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98dac1f486b44ad6',t:'MTc2MDMxNTczMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
